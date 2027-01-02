@@ -840,6 +840,42 @@ try{
   throw e;
 }
 setInterval(renderToday,30000);
+
+/* прижать нижнюю панель к реальному нижнему краю экрана (iOS Safari/PWA) */
+(function(){
+  var nav=document.getElementById('nav');
+  if(!nav)return;
+  function fit(){
+    try{
+      var vv=window.visualViewport;
+      if(vv){
+        var b=Math.round(window.innerHeight-(vv.offsetTop+vv.height));
+        nav.style.bottom=(b<0?b:0)+'px';
+      }
+    }catch(e){}
+  }
+  function unstick(){
+    try{
+      if(document.documentElement.classList.contains('appsc-done'))return;
+      document.documentElement.classList.add('appsc-done');
+      document.documentElement.style.height=(window.innerHeight+1)+'px';
+      requestAnimationFrame(function(){
+        document.documentElement.style.height='100%';
+        document.documentElement.classList.remove('appsc-done');
+        fit();
+      });
+    }catch(e){}
+  }
+  ['resize','orientationchange','focus','pageshow'].forEach(function(ev){
+    window.addEventListener(ev,fit);window.addEventListener(ev,unstick);
+  });
+  document.addEventListener('visibilitychange',unstick);
+  if(window.visualViewport){
+    window.visualViewport.addEventListener('resize',fit);
+    window.visualViewport.addEventListener('scroll',fit);
+  }
+  setTimeout(function(){fit();unstick();},400);
+})();
 </script>
 </body>
 </html>

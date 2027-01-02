@@ -85,7 +85,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--acc);flex-shrink:
 <noscript><div class="warnbar">Для работы приложения включите JavaScript.</div></noscript>
 <div id="app">
   <header>
-    <h1>РасписаниеГорный <span style="font-size:10px;font-weight:400;color:var(--muted)">v14</span></h1>
+    <h1>РасписаниеГорный</h1>
     <span class="small muted">неделя <b id="weekLabel" class="hi">—</b></span>
     <span class="small muted">группа <b id="groupLabel" style="color:var(--text)">—</b></span>
     <div class="seg" id="weekSeg">
@@ -142,6 +142,10 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--acc);flex-shrink:
           <button class="btn small danger" onclick="wipeAll()">Стереть всё</button>
         </div>
         <p class="muted small">Копия — это весь файл данных (расписание, заметки, задачи). Её можно перенести на другое устройство.</p>
+      </div>
+      <div class="card">
+        <h3>Обратная связь</h3>
+        <p class="muted small">Нашёл ошибку в расписании или есть идея, как улучшить приложение? Пиши в Telegram: <b>@aesterky</b>.</p>
       </div>
     </section>
   </main>
@@ -612,9 +616,9 @@ function renderSubjects(){
   names.forEach(n=>{
     const s=groupSubjects()[n];
     h+=`<div class="card subject-card">
-      <div class="row" style="justify-content:space-between">
-        <b>${esc(n)}</b>
-        <div class="row" style="gap:6px">
+      <div class="row" style="justify-content:space-between;flex-wrap:nowrap">
+        <b style="flex:1;min-width:0;overflow-wrap:anywhere">${esc(n)}</b>
+        <div class="row" style="gap:6px;flex-wrap:nowrap;flex-shrink:0">
           <button class="btn small" onclick="toggleSubject('${escAttr(n)}')">${s.open?"Свернуть":"Заметка"}</button>
           <button class="btn small" onclick="renameSubject('${escAttr(n)}')">✎</button>
           <button class="btn small danger" onclick="deleteSubject('${escAttr(n)}')">✕</button>
